@@ -3401,6 +3401,10 @@ private constructor(
 
             val MASTERCARD = of("MASTERCARD")
 
+            val MONEYPASS = of("MONEYPASS")
+
+            val NYCE = of("NYCE")
+
             val UNKNOWN = of("UNKNOWN")
 
             val VISA = of("VISA")
@@ -3415,6 +3419,8 @@ private constructor(
             INTERLINK,
             MAESTRO,
             MASTERCARD,
+            MONEYPASS,
+            NYCE,
             UNKNOWN,
             VISA,
         }
@@ -3434,6 +3440,8 @@ private constructor(
             INTERLINK,
             MAESTRO,
             MASTERCARD,
+            MONEYPASS,
+            NYCE,
             UNKNOWN,
             VISA,
             /** An enum member indicating that [Network] was instantiated with an unknown value. */
@@ -3454,6 +3462,8 @@ private constructor(
                 INTERLINK -> Value.INTERLINK
                 MAESTRO -> Value.MAESTRO
                 MASTERCARD -> Value.MASTERCARD
+                MONEYPASS -> Value.MONEYPASS
+                NYCE -> Value.NYCE
                 UNKNOWN -> Value.UNKNOWN
                 VISA -> Value.VISA
                 else -> Value._UNKNOWN
@@ -3475,6 +3485,8 @@ private constructor(
                 INTERLINK -> Known.INTERLINK
                 MAESTRO -> Known.MAESTRO
                 MASTERCARD -> Known.MASTERCARD
+                MONEYPASS -> Known.MONEYPASS
+                NYCE -> Known.NYCE
                 UNKNOWN -> Known.UNKNOWN
                 VISA -> Known.VISA
                 else -> throw LithicInvalidDataException("Unknown Network: $value")
