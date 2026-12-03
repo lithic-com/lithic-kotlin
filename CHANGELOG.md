@@ -1,5 +1,30 @@
 # Changelog
 
+## [0.137.0](https://github.com/lithic-com/lithic-kotlin/compare/v0.136.0...v0.137.0) (2026-12-03)
+
+
+### Features
+
+* **api:** add AMEX to dispute network enum ([a545f30](https://github.com/lithic-com/lithic-kotlin/commit/a545f30b50d4e3c295b16776eeed5945c18f9c3b))
+* **api:** add decision_made_by and new rule result values to card transaction events ([05b9fdb](https://github.com/lithic-com/lithic-kotlin/commit/05b9fdb2f175e21c7fb7813af4d53f26414fefe3))
+* **api:** add FINAL_CHARGEBACK type to settlement detail records for American Express ([3d4b9b0](https://github.com/lithic-com/lithic-kotlin/commit/3d4b9b094c4913b53eb64bc6e4034742d9c8e1df))
+* **api:** Document UTC end-of-month card expiry cutoff ([86028bb](https://github.com/lithic-com/lithic-kotlin/commit/86028bb2645f6243bf7b8858f755e287bf31d25d))
+* **api:** Drop the Fraud Command requirement from IS_DOMESTIC in the hold adjustment guide ([#1543](https://github.com/lithic-com/lithic-kotlin/issues/1543)) ([9f0ad94](https://github.com/lithic-com/lithic-kotlin/commit/9f0ad94f745a6d64444d5ce41e566416ce4350fe))
+* **api:** Fix statement amount_due.amount description ([6b83b7d](https://github.com/lithic-com/lithic-kotlin/commit/6b83b7d143ffe47b8ac36bfa657c6099f104524c))
+* **api:** support Idempotency-Key header on requests and accept non-UUID keys up to 255 chars ([dafa8f4](https://github.com/lithic-com/lithic-kotlin/commit/dafa8f4cddc3dd4f6edc55f3abe4bac4e25223a7))
+
+
+### Bug Fixes
+
+* **api:** limit memo to 512 characters on hold and external payment requests ([d168d17](https://github.com/lithic-com/lithic-kotlin/commit/d168d171b2d6c400b3d70b1b06e498624a63a7b4))
+* **api:** limit memo to 512 characters when creating or reversing management operations ([b9abab0](https://github.com/lithic-com/lithic-kotlin/commit/b9abab07b00bed83fc55ba33f20475912406ceaa))
+* **api:** remove ATM_DEPOSIT_MISSING from claim reason enum in claim webhook events ([7b3c189](https://github.com/lithic-com/lithic-kotlin/commit/7b3c1894a9a02a2e8dba6bf14722fac77cdb196f))
+
+
+### Documentation
+
+* **api:** clarify when dispute claims can be submitted in outstanding_requirements description ([221142a](https://github.com/lithic-com/lithic-kotlin/commit/221142a314baa7830aea2573fb2f8153191eebcd))
+
 ## [0.136.0](https://github.com/lithic-com/lithic-kotlin/compare/v0.135.0...v0.136.0) (2026-11-09)
 
 
