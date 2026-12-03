@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonAnyGetter
 import com.fasterxml.jackson.annotation.JsonAnySetter
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonProperty
+import com.lithic.api.core.Enum
 import com.lithic.api.core.ExcludeMissing
 import com.lithic.api.core.JsonField
 import com.lithic.api.core.JsonMissing
@@ -21,10 +22,10 @@ class SpendVelocityFilters
 private constructor(
     private val excludeCountries: JsonField<List<String>>,
     private val excludeMccs: JsonField<List<String>>,
+    private val excludeTags: JsonField<ExcludeTags>,
     private val includeCountries: JsonField<List<String>>,
     private val includeMccs: JsonField<List<String>>,
-    private val includePanEntryModes: JsonField<List<VelocityLimitFilters.IncludePanEntryMode>>,
-    private val excludeTags: JsonField<ExcludeTags>,
+    private val includePanEntryModes: JsonField<List<IncludePanEntryMode>>,
     private val includeTags: JsonField<IncludeTags>,
     private val additionalProperties: MutableMap<String, JsonValue>,
 ) {
@@ -37,6 +38,9 @@ private constructor(
         @JsonProperty("exclude_mccs")
         @ExcludeMissing
         excludeMccs: JsonField<List<String>> = JsonMissing.of(),
+        @JsonProperty("exclude_tags")
+        @ExcludeMissing
+        excludeTags: JsonField<ExcludeTags> = JsonMissing.of(),
         @JsonProperty("include_countries")
         @ExcludeMissing
         includeCountries: JsonField<List<String>> = JsonMissing.of(),
@@ -45,33 +49,20 @@ private constructor(
         includeMccs: JsonField<List<String>> = JsonMissing.of(),
         @JsonProperty("include_pan_entry_modes")
         @ExcludeMissing
-        includePanEntryModes: JsonField<List<VelocityLimitFilters.IncludePanEntryMode>> =
-            JsonMissing.of(),
-        @JsonProperty("exclude_tags")
-        @ExcludeMissing
-        excludeTags: JsonField<ExcludeTags> = JsonMissing.of(),
+        includePanEntryModes: JsonField<List<IncludePanEntryMode>> = JsonMissing.of(),
         @JsonProperty("include_tags")
         @ExcludeMissing
         includeTags: JsonField<IncludeTags> = JsonMissing.of(),
     ) : this(
         excludeCountries,
         excludeMccs,
+        excludeTags,
         includeCountries,
         includeMccs,
         includePanEntryModes,
-        excludeTags,
         includeTags,
         mutableMapOf(),
     )
-
-    fun toVelocityLimitFilters(): VelocityLimitFilters =
-        VelocityLimitFilters.builder()
-            .excludeCountries(excludeCountries)
-            .excludeMccs(excludeMccs)
-            .includeCountries(includeCountries)
-            .includeMccs(includeMccs)
-            .includePanEntryModes(includePanEntryModes)
-            .build()
 
     /**
      * ISO-3166-1 alpha-3 Country Codes to exclude from the velocity calculation. Transactions
@@ -90,6 +81,15 @@ private constructor(
      *   server responded with an unexpected value).
      */
     fun excludeMccs(): List<String>? = excludeMccs.getNullable("exclude_mccs")
+
+    /**
+     * Tag key-value pairs to exclude from the velocity calculation. Transactions matching all
+     * specified tag key-value pairs will be excluded from the calculated velocity.
+     *
+     * @throws LithicInvalidDataException if the JSON field has an unexpected type (e.g. if the
+     *   server responded with an unexpected value).
+     */
+    fun excludeTags(): ExcludeTags? = excludeTags.getNullable("exclude_tags")
 
     /**
      * ISO-3166-1 alpha-3 Country Codes to include in the velocity calculation. Transactions not
@@ -116,17 +116,8 @@ private constructor(
      * @throws LithicInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
      */
-    fun includePanEntryModes(): List<VelocityLimitFilters.IncludePanEntryMode>? =
+    fun includePanEntryModes(): List<IncludePanEntryMode>? =
         includePanEntryModes.getNullable("include_pan_entry_modes")
-
-    /**
-     * Tag key-value pairs to exclude from the velocity calculation. Transactions matching all
-     * specified tag key-value pairs will be excluded from the calculated velocity.
-     *
-     * @throws LithicInvalidDataException if the JSON field has an unexpected type (e.g. if the
-     *   server responded with an unexpected value).
-     */
-    fun excludeTags(): ExcludeTags? = excludeTags.getNullable("exclude_tags")
 
     /**
      * Tag key-value pairs to include in the velocity calculation. Only transactions matching all
@@ -157,6 +148,15 @@ private constructor(
     fun _excludeMccs(): JsonField<List<String>> = excludeMccs
 
     /**
+     * Returns the raw JSON value of [excludeTags].
+     *
+     * Unlike [excludeTags], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("exclude_tags")
+    @ExcludeMissing
+    fun _excludeTags(): JsonField<ExcludeTags> = excludeTags
+
+    /**
      * Returns the raw JSON value of [includeCountries].
      *
      * Unlike [includeCountries], this method doesn't throw if the JSON field has an unexpected
@@ -183,17 +183,7 @@ private constructor(
      */
     @JsonProperty("include_pan_entry_modes")
     @ExcludeMissing
-    fun _includePanEntryModes(): JsonField<List<VelocityLimitFilters.IncludePanEntryMode>> =
-        includePanEntryModes
-
-    /**
-     * Returns the raw JSON value of [excludeTags].
-     *
-     * Unlike [excludeTags], this method doesn't throw if the JSON field has an unexpected type.
-     */
-    @JsonProperty("exclude_tags")
-    @ExcludeMissing
-    fun _excludeTags(): JsonField<ExcludeTags> = excludeTags
+    fun _includePanEntryModes(): JsonField<List<IncludePanEntryMode>> = includePanEntryModes
 
     /**
      * Returns the raw JSON value of [includeTags].
@@ -227,23 +217,21 @@ private constructor(
 
         private var excludeCountries: JsonField<MutableList<String>>? = null
         private var excludeMccs: JsonField<MutableList<String>>? = null
+        private var excludeTags: JsonField<ExcludeTags> = JsonMissing.of()
         private var includeCountries: JsonField<MutableList<String>>? = null
         private var includeMccs: JsonField<MutableList<String>>? = null
-        private var includePanEntryModes:
-            JsonField<MutableList<VelocityLimitFilters.IncludePanEntryMode>>? =
-            null
-        private var excludeTags: JsonField<ExcludeTags> = JsonMissing.of()
+        private var includePanEntryModes: JsonField<MutableList<IncludePanEntryMode>>? = null
         private var includeTags: JsonField<IncludeTags> = JsonMissing.of()
         private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
         internal fun from(spendVelocityFilters: SpendVelocityFilters) = apply {
             excludeCountries = spendVelocityFilters.excludeCountries.map { it.toMutableList() }
             excludeMccs = spendVelocityFilters.excludeMccs.map { it.toMutableList() }
+            excludeTags = spendVelocityFilters.excludeTags
             includeCountries = spendVelocityFilters.includeCountries.map { it.toMutableList() }
             includeMccs = spendVelocityFilters.includeMccs.map { it.toMutableList() }
             includePanEntryModes =
                 spendVelocityFilters.includePanEntryModes.map { it.toMutableList() }
-            excludeTags = spendVelocityFilters.excludeTags
             includeTags = spendVelocityFilters.includeTags
             additionalProperties = spendVelocityFilters.additionalProperties.toMutableMap()
         }
@@ -305,6 +293,23 @@ private constructor(
                 (excludeMccs ?: JsonField.of(mutableListOf())).also {
                     checkKnown("excludeMccs", it).add(excludeMcc)
                 }
+        }
+
+        /**
+         * Tag key-value pairs to exclude from the velocity calculation. Transactions matching all
+         * specified tag key-value pairs will be excluded from the calculated velocity.
+         */
+        fun excludeTags(excludeTags: ExcludeTags?) = excludeTags(JsonField.ofNullable(excludeTags))
+
+        /**
+         * Sets [Builder.excludeTags] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.excludeTags] with a well-typed [ExcludeTags] value
+         * instead. This method is primarily for setting the field to an undocumented or not yet
+         * supported value.
+         */
+        fun excludeTags(excludeTags: JsonField<ExcludeTags>) = apply {
+            this.excludeTags = excludeTags
         }
 
         /**
@@ -370,49 +375,31 @@ private constructor(
          * PAN entry modes to include in the velocity calculation. Transactions not matching any of
          * the provided will not be included in the calculated velocity.
          */
-        fun includePanEntryModes(
-            includePanEntryModes: List<VelocityLimitFilters.IncludePanEntryMode>?
-        ) = includePanEntryModes(JsonField.ofNullable(includePanEntryModes))
+        fun includePanEntryModes(includePanEntryModes: List<IncludePanEntryMode>?) =
+            includePanEntryModes(JsonField.ofNullable(includePanEntryModes))
 
         /**
          * Sets [Builder.includePanEntryModes] to an arbitrary JSON value.
          *
          * You should usually call [Builder.includePanEntryModes] with a well-typed
-         * `List<VelocityLimitFilters.IncludePanEntryMode>` value instead. This method is primarily
-         * for setting the field to an undocumented or not yet supported value.
+         * `List<IncludePanEntryMode>` value instead. This method is primarily for setting the field
+         * to an undocumented or not yet supported value.
          */
-        fun includePanEntryModes(
-            includePanEntryModes: JsonField<List<VelocityLimitFilters.IncludePanEntryMode>>
-        ) = apply { this.includePanEntryModes = includePanEntryModes.map { it.toMutableList() } }
-
-        /**
-         * Adds a single [VelocityLimitFilters.IncludePanEntryMode] to [includePanEntryModes].
-         *
-         * @throws IllegalStateException if the field was previously set to a non-list.
-         */
-        fun addIncludePanEntryMode(includePanEntryMode: VelocityLimitFilters.IncludePanEntryMode) =
+        fun includePanEntryModes(includePanEntryModes: JsonField<List<IncludePanEntryMode>>) =
             apply {
-                includePanEntryModes =
-                    (includePanEntryModes ?: JsonField.of(mutableListOf())).also {
-                        checkKnown("includePanEntryModes", it).add(includePanEntryMode)
-                    }
+                this.includePanEntryModes = includePanEntryModes.map { it.toMutableList() }
             }
 
         /**
-         * Tag key-value pairs to exclude from the velocity calculation. Transactions matching all
-         * specified tag key-value pairs will be excluded from the calculated velocity.
-         */
-        fun excludeTags(excludeTags: ExcludeTags?) = excludeTags(JsonField.ofNullable(excludeTags))
-
-        /**
-         * Sets [Builder.excludeTags] to an arbitrary JSON value.
+         * Adds a single [IncludePanEntryMode] to [includePanEntryModes].
          *
-         * You should usually call [Builder.excludeTags] with a well-typed [ExcludeTags] value
-         * instead. This method is primarily for setting the field to an undocumented or not yet
-         * supported value.
+         * @throws IllegalStateException if the field was previously set to a non-list.
          */
-        fun excludeTags(excludeTags: JsonField<ExcludeTags>) = apply {
-            this.excludeTags = excludeTags
+        fun addIncludePanEntryMode(includePanEntryMode: IncludePanEntryMode) = apply {
+            includePanEntryModes =
+                (includePanEntryModes ?: JsonField.of(mutableListOf())).also {
+                    checkKnown("includePanEntryModes", it).add(includePanEntryMode)
+                }
         }
 
         /**
@@ -460,10 +447,10 @@ private constructor(
             SpendVelocityFilters(
                 (excludeCountries ?: JsonMissing.of()).map { it.toImmutable() },
                 (excludeMccs ?: JsonMissing.of()).map { it.toImmutable() },
+                excludeTags,
                 (includeCountries ?: JsonMissing.of()).map { it.toImmutable() },
                 (includeMccs ?: JsonMissing.of()).map { it.toImmutable() },
                 (includePanEntryModes ?: JsonMissing.of()).map { it.toImmutable() },
-                excludeTags,
                 includeTags,
                 additionalProperties.toMutableMap(),
             )
@@ -486,10 +473,10 @@ private constructor(
 
         excludeCountries()
         excludeMccs()
+        excludeTags()?.validate()
         includeCountries()
         includeMccs()
         includePanEntryModes()?.forEach { it.validate() }
-        excludeTags()?.validate()
         includeTags()?.validate()
         validated = true
     }
@@ -510,10 +497,10 @@ private constructor(
     internal fun validity(): Int =
         (excludeCountries.asKnown()?.size ?: 0) +
             (excludeMccs.asKnown()?.size ?: 0) +
+            (excludeTags.asKnown()?.validity() ?: 0) +
             (includeCountries.asKnown()?.size ?: 0) +
             (includeMccs.asKnown()?.size ?: 0) +
             (includePanEntryModes.asKnown()?.sumOf { it.validity().toInt() } ?: 0) +
-            (excludeTags.asKnown()?.validity() ?: 0) +
             (includeTags.asKnown()?.validity() ?: 0)
 
     /**
@@ -624,6 +611,223 @@ private constructor(
         override fun hashCode(): Int = hashCode
 
         override fun toString() = "ExcludeTags{additionalProperties=$additionalProperties}"
+    }
+
+    class IncludePanEntryMode
+    @JsonCreator
+    private constructor(private val value: JsonField<String>) : Enum {
+
+        /**
+         * Returns this class instance's raw value.
+         *
+         * This is usually only useful if this instance was deserialized from data that doesn't
+         * match any known member, and you want to know that value. For example, if the SDK is on an
+         * older version than the API, then the API may respond with new members that the SDK is
+         * unaware of.
+         */
+        @com.fasterxml.jackson.annotation.JsonValue fun _value(): JsonField<String> = value
+
+        companion object {
+
+            val AUTO_ENTRY = of("AUTO_ENTRY")
+
+            val BAR_CODE = of("BAR_CODE")
+
+            val CONTACTLESS = of("CONTACTLESS")
+
+            val CREDENTIAL_ON_FILE = of("CREDENTIAL_ON_FILE")
+
+            val ECOMMERCE = of("ECOMMERCE")
+
+            val ERROR_KEYED = of("ERROR_KEYED")
+
+            val ERROR_MAGNETIC_STRIPE = of("ERROR_MAGNETIC_STRIPE")
+
+            val ICC = of("ICC")
+
+            val KEY_ENTERED = of("KEY_ENTERED")
+
+            val MAGNETIC_STRIPE = of("MAGNETIC_STRIPE")
+
+            val MANUAL = of("MANUAL")
+
+            val OCR = of("OCR")
+
+            val SECURE_CARDLESS = of("SECURE_CARDLESS")
+
+            val UNSPECIFIED = of("UNSPECIFIED")
+
+            val UNKNOWN = of("UNKNOWN")
+
+            fun of(value: String) = IncludePanEntryMode(JsonField.of(value))
+        }
+
+        /** An enum containing [IncludePanEntryMode]'s known values. */
+        enum class Known {
+            AUTO_ENTRY,
+            BAR_CODE,
+            CONTACTLESS,
+            CREDENTIAL_ON_FILE,
+            ECOMMERCE,
+            ERROR_KEYED,
+            ERROR_MAGNETIC_STRIPE,
+            ICC,
+            KEY_ENTERED,
+            MAGNETIC_STRIPE,
+            MANUAL,
+            OCR,
+            SECURE_CARDLESS,
+            UNSPECIFIED,
+            UNKNOWN,
+        }
+
+        /**
+         * An enum containing [IncludePanEntryMode]'s known values, as well as an [_UNKNOWN] member.
+         *
+         * An instance of [IncludePanEntryMode] can contain an unknown value in a couple of cases:
+         * - It was deserialized from data that doesn't match any known member. For example, if the
+         *   SDK is on an older version than the API, then the API may respond with new members that
+         *   the SDK is unaware of.
+         * - It was constructed with an arbitrary value using the [of] method.
+         */
+        enum class Value {
+            AUTO_ENTRY,
+            BAR_CODE,
+            CONTACTLESS,
+            CREDENTIAL_ON_FILE,
+            ECOMMERCE,
+            ERROR_KEYED,
+            ERROR_MAGNETIC_STRIPE,
+            ICC,
+            KEY_ENTERED,
+            MAGNETIC_STRIPE,
+            MANUAL,
+            OCR,
+            SECURE_CARDLESS,
+            UNSPECIFIED,
+            UNKNOWN,
+            /**
+             * An enum member indicating that [IncludePanEntryMode] was instantiated with an unknown
+             * value.
+             */
+            _UNKNOWN,
+        }
+
+        /**
+         * Returns an enum member corresponding to this class instance's value, or [Value._UNKNOWN]
+         * if the class was instantiated with an unknown value.
+         *
+         * Use the [known] method instead if you're certain the value is always known or if you want
+         * to throw for the unknown case.
+         */
+        fun value(): Value =
+            when (this) {
+                AUTO_ENTRY -> Value.AUTO_ENTRY
+                BAR_CODE -> Value.BAR_CODE
+                CONTACTLESS -> Value.CONTACTLESS
+                CREDENTIAL_ON_FILE -> Value.CREDENTIAL_ON_FILE
+                ECOMMERCE -> Value.ECOMMERCE
+                ERROR_KEYED -> Value.ERROR_KEYED
+                ERROR_MAGNETIC_STRIPE -> Value.ERROR_MAGNETIC_STRIPE
+                ICC -> Value.ICC
+                KEY_ENTERED -> Value.KEY_ENTERED
+                MAGNETIC_STRIPE -> Value.MAGNETIC_STRIPE
+                MANUAL -> Value.MANUAL
+                OCR -> Value.OCR
+                SECURE_CARDLESS -> Value.SECURE_CARDLESS
+                UNSPECIFIED -> Value.UNSPECIFIED
+                UNKNOWN -> Value.UNKNOWN
+                else -> Value._UNKNOWN
+            }
+
+        /**
+         * Returns an enum member corresponding to this class instance's value.
+         *
+         * Use the [value] method instead if you're uncertain the value is always known and don't
+         * want to throw for the unknown case.
+         *
+         * @throws LithicInvalidDataException if this class instance's value is a not a known
+         *   member.
+         */
+        fun known(): Known =
+            when (this) {
+                AUTO_ENTRY -> Known.AUTO_ENTRY
+                BAR_CODE -> Known.BAR_CODE
+                CONTACTLESS -> Known.CONTACTLESS
+                CREDENTIAL_ON_FILE -> Known.CREDENTIAL_ON_FILE
+                ECOMMERCE -> Known.ECOMMERCE
+                ERROR_KEYED -> Known.ERROR_KEYED
+                ERROR_MAGNETIC_STRIPE -> Known.ERROR_MAGNETIC_STRIPE
+                ICC -> Known.ICC
+                KEY_ENTERED -> Known.KEY_ENTERED
+                MAGNETIC_STRIPE -> Known.MAGNETIC_STRIPE
+                MANUAL -> Known.MANUAL
+                OCR -> Known.OCR
+                SECURE_CARDLESS -> Known.SECURE_CARDLESS
+                UNSPECIFIED -> Known.UNSPECIFIED
+                UNKNOWN -> Known.UNKNOWN
+                else -> throw LithicInvalidDataException("Unknown IncludePanEntryMode: $value")
+            }
+
+        /**
+         * Returns this class instance's primitive wire representation.
+         *
+         * This differs from the [toString] method because that method is primarily for debugging
+         * and generally doesn't throw.
+         *
+         * @throws LithicInvalidDataException if this class instance's value does not have the
+         *   expected primitive type.
+         */
+        fun asString(): String =
+            _value().asString() ?: throw LithicInvalidDataException("Value is not a String")
+
+        private var validated: Boolean = false
+
+        /**
+         * Validates that the types of all values in this object match their expected types
+         * recursively.
+         *
+         * This method is _not_ forwards compatible with new types from the API for existing fields.
+         *
+         * @throws LithicInvalidDataException if any value type in this object doesn't match its
+         *   expected type.
+         */
+        fun validate(): IncludePanEntryMode = apply {
+            if (validated) {
+                return@apply
+            }
+
+            known()
+            validated = true
+        }
+
+        fun isValid(): Boolean =
+            try {
+                validate()
+                true
+            } catch (e: LithicInvalidDataException) {
+                false
+            }
+
+        /**
+         * Returns a score indicating how many valid values are contained in this object
+         * recursively.
+         *
+         * Used for best match union deserialization.
+         */
+        internal fun validity(): Int = if (value() == Value._UNKNOWN) 0 else 1
+
+        override fun equals(other: Any?): Boolean {
+            if (this === other) {
+                return true
+            }
+
+            return other is IncludePanEntryMode && value == other.value
+        }
+
+        override fun hashCode() = value.hashCode()
+
+        override fun toString() = value.toString()
     }
 
     /**
@@ -744,10 +948,10 @@ private constructor(
         return other is SpendVelocityFilters &&
             excludeCountries == other.excludeCountries &&
             excludeMccs == other.excludeMccs &&
+            excludeTags == other.excludeTags &&
             includeCountries == other.includeCountries &&
             includeMccs == other.includeMccs &&
             includePanEntryModes == other.includePanEntryModes &&
-            excludeTags == other.excludeTags &&
             includeTags == other.includeTags &&
             additionalProperties == other.additionalProperties
     }
@@ -756,10 +960,10 @@ private constructor(
         Objects.hash(
             excludeCountries,
             excludeMccs,
+            excludeTags,
             includeCountries,
             includeMccs,
             includePanEntryModes,
-            excludeTags,
             includeTags,
             additionalProperties,
         )
@@ -768,5 +972,5 @@ private constructor(
     override fun hashCode(): Int = hashCode
 
     override fun toString() =
-        "SpendVelocityFilters{excludeCountries=$excludeCountries, excludeMccs=$excludeMccs, includeCountries=$includeCountries, includeMccs=$includeMccs, includePanEntryModes=$includePanEntryModes, excludeTags=$excludeTags, includeTags=$includeTags, additionalProperties=$additionalProperties}"
+        "SpendVelocityFilters{excludeCountries=$excludeCountries, excludeMccs=$excludeMccs, excludeTags=$excludeTags, includeCountries=$includeCountries, includeMccs=$includeMccs, includePanEntryModes=$includePanEntryModes, includeTags=$includeTags, additionalProperties=$additionalProperties}"
 }
