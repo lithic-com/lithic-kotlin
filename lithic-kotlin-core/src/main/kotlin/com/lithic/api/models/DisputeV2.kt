@@ -2706,7 +2706,9 @@ private constructor(
                 fun polarity(): Polarity = polarity.getRequired("polarity")
 
                 /**
-                 * Stage at which the financial event occurred
+                 * Stage at which the financial event occurred. `FINAL_CHARGEBACK` applies to
+                 * American Express only, where the issuer disputes the representment and liability
+                 * moves back to the acquirer
                  *
                  * @throws LithicInvalidDataException if the JSON field has an unexpected type or is
                  *   unexpectedly missing or null (e.g. if the server responded with an unexpected
@@ -2808,7 +2810,11 @@ private constructor(
                      */
                     fun polarity(polarity: JsonField<Polarity>) = apply { this.polarity = polarity }
 
-                    /** Stage at which the financial event occurred */
+                    /**
+                     * Stage at which the financial event occurred. `FINAL_CHARGEBACK` applies to
+                     * American Express only, where the issuer disputes the representment and
+                     * liability moves back to the acquirer
+                     */
                     fun stage(stage: Stage) = stage(JsonField.of(stage))
 
                     /**
@@ -3051,7 +3057,11 @@ private constructor(
                     override fun toString() = value.toString()
                 }
 
-                /** Stage at which the financial event occurred */
+                /**
+                 * Stage at which the financial event occurred. `FINAL_CHARGEBACK` applies to
+                 * American Express only, where the issuer disputes the representment and liability
+                 * moves back to the acquirer
+                 */
                 class Stage @JsonCreator private constructor(private val value: JsonField<String>) :
                     Enum {
 
@@ -3072,6 +3082,8 @@ private constructor(
 
                         val REPRESENTMENT = of("REPRESENTMENT")
 
+                        val FINAL_CHARGEBACK = of("FINAL_CHARGEBACK")
+
                         val PREARBITRATION = of("PREARBITRATION")
 
                         val ARBITRATION = of("ARBITRATION")
@@ -3085,6 +3097,7 @@ private constructor(
                     enum class Known {
                         CHARGEBACK,
                         REPRESENTMENT,
+                        FINAL_CHARGEBACK,
                         PREARBITRATION,
                         ARBITRATION,
                         COLLABORATION,
@@ -3102,6 +3115,7 @@ private constructor(
                     enum class Value {
                         CHARGEBACK,
                         REPRESENTMENT,
+                        FINAL_CHARGEBACK,
                         PREARBITRATION,
                         ARBITRATION,
                         COLLABORATION,
@@ -3123,6 +3137,7 @@ private constructor(
                         when (this) {
                             CHARGEBACK -> Value.CHARGEBACK
                             REPRESENTMENT -> Value.REPRESENTMENT
+                            FINAL_CHARGEBACK -> Value.FINAL_CHARGEBACK
                             PREARBITRATION -> Value.PREARBITRATION
                             ARBITRATION -> Value.ARBITRATION
                             COLLABORATION -> Value.COLLABORATION
@@ -3142,6 +3157,7 @@ private constructor(
                         when (this) {
                             CHARGEBACK -> Known.CHARGEBACK
                             REPRESENTMENT -> Known.REPRESENTMENT
+                            FINAL_CHARGEBACK -> Known.FINAL_CHARGEBACK
                             PREARBITRATION -> Known.PREARBITRATION
                             ARBITRATION -> Known.ARBITRATION
                             COLLABORATION -> Known.COLLABORATION
