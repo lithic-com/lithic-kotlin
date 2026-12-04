@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.138.0](https://github.com/lithic-com/lithic-kotlin/compare/v0.137.0...v0.138.0) (2026-12-04)
+
+
+### Features
+
+* **api:** add card_tags filter to list auth rules endpoint ([8012d0d](https://github.com/lithic-com/lithic-kotlin/commit/8012d0d33a9c015c49c8b53e880f83b410c934cc))
+* **api:** add FINAL_CHARGEBACK stage to dispute financial events for American Express disputes ([a503b9f](https://github.com/lithic-com/lithic-kotlin/commit/a503b9f1d2e79a8df626b6a1e9b1e2e6a4d38d38))
+
+
+### Bug Fixes
+
+* **api:** remove AVG and STDEV transaction amount attributes from auth rule conditions ([421070e](https://github.com/lithic-com/lithic-kotlin/commit/421070e56fab9dc56530d263ac38ffaeda91f8fc))
+
 ## [0.137.0](https://github.com/lithic-com/lithic-kotlin/compare/v0.136.0...v0.137.0) (2026-12-03)
 
 
