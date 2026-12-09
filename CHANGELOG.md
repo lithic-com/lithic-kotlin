@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.138.0](https://github.com/lithic-com/lithic-kotlin/compare/v0.137.0...v0.138.0) (2026-12-09)
+
+
+### Features
+
+* **api:** add ATM_DEPOSIT_MISSING reason to dispute intake claims ([9124e42](https://github.com/lithic-com/lithic-kotlin/commit/9124e4256e1685339b074a5a65528f52d93535d7))
+* **api:** add card_tags filter to list auth rules endpoint ([8012d0d](https://github.com/lithic-com/lithic-kotlin/commit/8012d0d33a9c015c49c8b53e880f83b410c934cc))
+* **api:** add external interest earned event types to management operations ([b393a19](https://github.com/lithic-com/lithic-kotlin/commit/b393a192ee3905483aa10221e1df6884d8f0f3f2))
+* **api:** add FINAL_CHARGEBACK stage to dispute financial events for American Express disputes ([a503b9f](https://github.com/lithic-com/lithic-kotlin/commit/a503b9f1d2e79a8df626b6a1e9b1e2e6a4d38d38))
+* **api:** Remove deprecated verification_address from the account spec ([13b11d7](https://github.com/lithic-com/lithic-kotlin/commit/13b11d721a46d0333857eaf47f565f0f89a46376))
+
+
+### Bug Fixes
+
+* **api:** remove AVG and STDEV transaction amount attributes from auth rule conditions ([421070e](https://github.com/lithic-com/lithic-kotlin/commit/421070e56fab9dc56530d263ac38ffaeda91f8fc))
+
 ## [0.137.0](https://github.com/lithic-com/lithic-kotlin/compare/v0.136.0...v0.137.0) (2026-12-03)
 
 
