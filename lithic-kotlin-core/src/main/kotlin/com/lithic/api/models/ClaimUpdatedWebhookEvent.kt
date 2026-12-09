@@ -1285,6 +1285,8 @@ private constructor(
 
             val ATM_DEPOSIT_WRONG_AMOUNT = of("ATM_DEPOSIT_WRONG_AMOUNT")
 
+            val ATM_DEPOSIT_MISSING = of("ATM_DEPOSIT_MISSING")
+
             fun of(value: String) = Reason(JsonField.of(value))
         }
 
@@ -1309,6 +1311,7 @@ private constructor(
             INCORRECT_AMOUNT,
             ATM_CASH_NOT_DISPENSED,
             ATM_DEPOSIT_WRONG_AMOUNT,
+            ATM_DEPOSIT_MISSING,
         }
 
         /**
@@ -1340,6 +1343,7 @@ private constructor(
             INCORRECT_AMOUNT,
             ATM_CASH_NOT_DISPENSED,
             ATM_DEPOSIT_WRONG_AMOUNT,
+            ATM_DEPOSIT_MISSING,
             /** An enum member indicating that [Reason] was instantiated with an unknown value. */
             _UNKNOWN,
         }
@@ -1372,6 +1376,7 @@ private constructor(
                 INCORRECT_AMOUNT -> Value.INCORRECT_AMOUNT
                 ATM_CASH_NOT_DISPENSED -> Value.ATM_CASH_NOT_DISPENSED
                 ATM_DEPOSIT_WRONG_AMOUNT -> Value.ATM_DEPOSIT_WRONG_AMOUNT
+                ATM_DEPOSIT_MISSING -> Value.ATM_DEPOSIT_MISSING
                 else -> Value._UNKNOWN
             }
 
@@ -1405,6 +1410,7 @@ private constructor(
                 INCORRECT_AMOUNT -> Known.INCORRECT_AMOUNT
                 ATM_CASH_NOT_DISPENSED -> Known.ATM_CASH_NOT_DISPENSED
                 ATM_DEPOSIT_WRONG_AMOUNT -> Known.ATM_DEPOSIT_WRONG_AMOUNT
+                ATM_DEPOSIT_MISSING -> Known.ATM_DEPOSIT_MISSING
                 else -> throw LithicInvalidDataException("Unknown Reason: $value")
             }
 
