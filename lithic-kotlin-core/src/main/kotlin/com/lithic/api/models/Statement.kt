@@ -28,6 +28,7 @@ private constructor(
     private val created: JsonField<OffsetDateTime>,
     private val creditLimit: JsonField<Long>,
     private val creditProductToken: JsonField<String>,
+    private val currency: JsonField<String>,
     private val daysInBillingCycle: JsonField<Long>,
     private val endingBalance: JsonField<Long>,
     private val financialAccountToken: JsonField<String>,
@@ -68,6 +69,7 @@ private constructor(
         @JsonProperty("credit_product_token")
         @ExcludeMissing
         creditProductToken: JsonField<String> = JsonMissing.of(),
+        @JsonProperty("currency") @ExcludeMissing currency: JsonField<String> = JsonMissing.of(),
         @JsonProperty("days_in_billing_cycle")
         @ExcludeMissing
         daysInBillingCycle: JsonField<Long> = JsonMissing.of(),
@@ -124,6 +126,7 @@ private constructor(
         created,
         creditLimit,
         creditProductToken,
+        currency,
         daysInBillingCycle,
         endingBalance,
         financialAccountToken,
@@ -194,6 +197,14 @@ private constructor(
      *   server responded with an unexpected value).
      */
     fun creditProductToken(): String? = creditProductToken.getNullable("credit_product_token")
+
+    /**
+     * 3-character alphabetic ISO 4217 code for the currency of the statement
+     *
+     * @throws LithicInvalidDataException if the JSON field has an unexpected type or is
+     *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
+     */
+    fun currency(): String = currency.getRequired("currency")
 
     /**
      * Number of days in the billing cycle
@@ -373,6 +384,13 @@ private constructor(
     fun _creditProductToken(): JsonField<String> = creditProductToken
 
     /**
+     * Returns the raw JSON value of [currency].
+     *
+     * Unlike [currency], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("currency") @ExcludeMissing fun _currency(): JsonField<String> = currency
+
+    /**
      * Returns the raw JSON value of [daysInBillingCycle].
      *
      * Unlike [daysInBillingCycle], this method doesn't throw if the JSON field has an unexpected
@@ -546,6 +564,7 @@ private constructor(
          * .created()
          * .creditLimit()
          * .creditProductToken()
+         * .currency()
          * .daysInBillingCycle()
          * .endingBalance()
          * .financialAccountToken()
@@ -572,6 +591,7 @@ private constructor(
         private var created: JsonField<OffsetDateTime>? = null
         private var creditLimit: JsonField<Long>? = null
         private var creditProductToken: JsonField<String>? = null
+        private var currency: JsonField<String>? = null
         private var daysInBillingCycle: JsonField<Long>? = null
         private var endingBalance: JsonField<Long>? = null
         private var financialAccountToken: JsonField<String>? = null
@@ -598,6 +618,7 @@ private constructor(
             created = statement.created
             creditLimit = statement.creditLimit
             creditProductToken = statement.creditProductToken
+            currency = statement.currency
             daysInBillingCycle = statement.daysInBillingCycle
             endingBalance = statement.endingBalance
             financialAccountToken = statement.financialAccountToken
@@ -705,6 +726,17 @@ private constructor(
         fun creditProductToken(creditProductToken: JsonField<String>) = apply {
             this.creditProductToken = creditProductToken
         }
+
+        /** 3-character alphabetic ISO 4217 code for the currency of the statement */
+        fun currency(currency: String) = currency(JsonField.of(currency))
+
+        /**
+         * Sets [Builder.currency] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.currency] with a well-typed [String] value instead. This
+         * method is primarily for setting the field to an undocumented or not yet supported value.
+         */
+        fun currency(currency: JsonField<String>) = apply { this.currency = currency }
 
         /** Number of days in the billing cycle */
         fun daysInBillingCycle(daysInBillingCycle: Long) =
@@ -967,6 +999,7 @@ private constructor(
          * .created()
          * .creditLimit()
          * .creditProductToken()
+         * .currency()
          * .daysInBillingCycle()
          * .endingBalance()
          * .financialAccountToken()
@@ -991,6 +1024,7 @@ private constructor(
                 checkRequired("created", created),
                 checkRequired("creditLimit", creditLimit),
                 checkRequired("creditProductToken", creditProductToken),
+                checkRequired("currency", currency),
                 checkRequired("daysInBillingCycle", daysInBillingCycle),
                 checkRequired("endingBalance", endingBalance),
                 checkRequired("financialAccountToken", financialAccountToken),
@@ -1033,6 +1067,7 @@ private constructor(
         created()
         creditLimit()
         creditProductToken()
+        currency()
         daysInBillingCycle()
         endingBalance()
         financialAccountToken()
@@ -1073,6 +1108,7 @@ private constructor(
             (if (created.asKnown() == null) 0 else 1) +
             (if (creditLimit.asKnown() == null) 0 else 1) +
             (if (creditProductToken.asKnown() == null) 0 else 1) +
+            (if (currency.asKnown() == null) 0 else 1) +
             (if (daysInBillingCycle.asKnown() == null) 0 else 1) +
             (if (endingBalance.asKnown() == null) 0 else 1) +
             (if (financialAccountToken.asKnown() == null) 0 else 1) +
@@ -3691,6 +3727,7 @@ private constructor(
             created == other.created &&
             creditLimit == other.creditLimit &&
             creditProductToken == other.creditProductToken &&
+            currency == other.currency &&
             daysInBillingCycle == other.daysInBillingCycle &&
             endingBalance == other.endingBalance &&
             financialAccountToken == other.financialAccountToken &&
@@ -3719,6 +3756,7 @@ private constructor(
             created,
             creditLimit,
             creditProductToken,
+            currency,
             daysInBillingCycle,
             endingBalance,
             financialAccountToken,
@@ -3742,5 +3780,5 @@ private constructor(
     override fun hashCode(): Int = hashCode
 
     override fun toString() =
-        "Statement{token=$token, accountStanding=$accountStanding, amountDue=$amountDue, availableCredit=$availableCredit, created=$created, creditLimit=$creditLimit, creditProductToken=$creditProductToken, daysInBillingCycle=$daysInBillingCycle, endingBalance=$endingBalance, financialAccountToken=$financialAccountToken, paymentDueDate=$paymentDueDate, periodTotals=$periodTotals, startingBalance=$startingBalance, statementEndDate=$statementEndDate, statementStartDate=$statementStartDate, statementType=$statementType, updated=$updated, ytdTotals=$ytdTotals, interestDetails=$interestDetails, nextPaymentDueDate=$nextPaymentDueDate, nextStatementEndDate=$nextStatementEndDate, payoffDetails=$payoffDetails, statementTotals=$statementTotals, additionalProperties=$additionalProperties}"
+        "Statement{token=$token, accountStanding=$accountStanding, amountDue=$amountDue, availableCredit=$availableCredit, created=$created, creditLimit=$creditLimit, creditProductToken=$creditProductToken, currency=$currency, daysInBillingCycle=$daysInBillingCycle, endingBalance=$endingBalance, financialAccountToken=$financialAccountToken, paymentDueDate=$paymentDueDate, periodTotals=$periodTotals, startingBalance=$startingBalance, statementEndDate=$statementEndDate, statementStartDate=$statementStartDate, statementType=$statementType, updated=$updated, ytdTotals=$ytdTotals, interestDetails=$interestDetails, nextPaymentDueDate=$nextPaymentDueDate, nextStatementEndDate=$nextStatementEndDate, payoffDetails=$payoffDetails, statementTotals=$statementTotals, additionalProperties=$additionalProperties}"
 }

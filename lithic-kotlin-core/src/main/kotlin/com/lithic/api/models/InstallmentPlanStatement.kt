@@ -30,6 +30,7 @@ private constructor(
     private val token: JsonField<String>,
     private val closedAt: JsonField<LocalDate>,
     private val created: JsonField<OffsetDateTime>,
+    private val currency: JsonField<String>,
     private val feeAmount: JsonField<Long>,
     private val installmentPlanAdjustment: JsonField<Long>,
     private val installmentPlanToken: JsonField<String>,
@@ -58,6 +59,7 @@ private constructor(
         @JsonProperty("created")
         @ExcludeMissing
         created: JsonField<OffsetDateTime> = JsonMissing.of(),
+        @JsonProperty("currency") @ExcludeMissing currency: JsonField<String> = JsonMissing.of(),
         @JsonProperty("fee_amount") @ExcludeMissing feeAmount: JsonField<Long> = JsonMissing.of(),
         @JsonProperty("installment_plan_adjustment")
         @ExcludeMissing
@@ -104,6 +106,7 @@ private constructor(
         token,
         closedAt,
         created,
+        currency,
         feeAmount,
         installmentPlanAdjustment,
         installmentPlanToken,
@@ -148,6 +151,14 @@ private constructor(
      *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
      */
     fun created(): OffsetDateTime = created.getRequired("created")
+
+    /**
+     * 3-character alphabetic ISO 4217 code for the currency of the installment plan
+     *
+     * @throws LithicInvalidDataException if the JSON field has an unexpected type or is
+     *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
+     */
+    fun currency(): String = currency.getRequired("currency")
 
     /**
      * Enrollment fee charged when the plan was created in cents
@@ -302,6 +313,13 @@ private constructor(
      * Unlike [created], this method doesn't throw if the JSON field has an unexpected type.
      */
     @JsonProperty("created") @ExcludeMissing fun _created(): JsonField<OffsetDateTime> = created
+
+    /**
+     * Returns the raw JSON value of [currency].
+     *
+     * Unlike [currency], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("currency") @ExcludeMissing fun _currency(): JsonField<String> = currency
 
     /**
      * Returns the raw JSON value of [feeAmount].
@@ -462,6 +480,7 @@ private constructor(
          * .token()
          * .closedAt()
          * .created()
+         * .currency()
          * .feeAmount()
          * .installmentPlanAdjustment()
          * .installmentPlanToken()
@@ -489,6 +508,7 @@ private constructor(
         private var token: JsonField<String>? = null
         private var closedAt: JsonField<LocalDate>? = null
         private var created: JsonField<OffsetDateTime>? = null
+        private var currency: JsonField<String>? = null
         private var feeAmount: JsonField<Long>? = null
         private var installmentPlanAdjustment: JsonField<Long>? = null
         private var installmentPlanToken: JsonField<String>? = null
@@ -512,6 +532,7 @@ private constructor(
             token = installmentPlanStatement.token
             closedAt = installmentPlanStatement.closedAt
             created = installmentPlanStatement.created
+            currency = installmentPlanStatement.currency
             feeAmount = installmentPlanStatement.feeAmount
             installmentPlanAdjustment = installmentPlanStatement.installmentPlanAdjustment
             installmentPlanToken = installmentPlanStatement.installmentPlanToken
@@ -572,6 +593,17 @@ private constructor(
          * supported value.
          */
         fun created(created: JsonField<OffsetDateTime>) = apply { this.created = created }
+
+        /** 3-character alphabetic ISO 4217 code for the currency of the installment plan */
+        fun currency(currency: String) = currency(JsonField.of(currency))
+
+        /**
+         * Sets [Builder.currency] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.currency] with a well-typed [String] value instead. This
+         * method is primarily for setting the field to an undocumented or not yet supported value.
+         */
+        fun currency(currency: JsonField<String>) = apply { this.currency = currency }
 
         /** Enrollment fee charged when the plan was created in cents */
         fun feeAmount(feeAmount: Long) = feeAmount(JsonField.of(feeAmount))
@@ -842,6 +874,7 @@ private constructor(
          * .token()
          * .closedAt()
          * .created()
+         * .currency()
          * .feeAmount()
          * .installmentPlanAdjustment()
          * .installmentPlanToken()
@@ -867,6 +900,7 @@ private constructor(
                 checkRequired("token", token),
                 checkRequired("closedAt", closedAt),
                 checkRequired("created", created),
+                checkRequired("currency", currency),
                 checkRequired("feeAmount", feeAmount),
                 checkRequired("installmentPlanAdjustment", installmentPlanAdjustment),
                 checkRequired("installmentPlanToken", installmentPlanToken),
@@ -905,6 +939,7 @@ private constructor(
         token()
         closedAt()
         created()
+        currency()
         feeAmount()
         installmentPlanAdjustment()
         installmentPlanToken()
@@ -941,6 +976,7 @@ private constructor(
         (if (token.asKnown() == null) 0 else 1) +
             (if (closedAt.asKnown() == null) 0 else 1) +
             (if (created.asKnown() == null) 0 else 1) +
+            (if (currency.asKnown() == null) 0 else 1) +
             (if (feeAmount.asKnown() == null) 0 else 1) +
             (if (installmentPlanAdjustment.asKnown() == null) 0 else 1) +
             (if (installmentPlanToken.asKnown() == null) 0 else 1) +
@@ -2273,6 +2309,7 @@ private constructor(
             token == other.token &&
             closedAt == other.closedAt &&
             created == other.created &&
+            currency == other.currency &&
             feeAmount == other.feeAmount &&
             installmentPlanAdjustment == other.installmentPlanAdjustment &&
             installmentPlanToken == other.installmentPlanToken &&
@@ -2297,6 +2334,7 @@ private constructor(
             token,
             closedAt,
             created,
+            currency,
             feeAmount,
             installmentPlanAdjustment,
             installmentPlanToken,
@@ -2320,5 +2358,5 @@ private constructor(
     override fun hashCode(): Int = hashCode
 
     override fun toString() =
-        "InstallmentPlanStatement{token=$token, closedAt=$closedAt, created=$created, feeAmount=$feeAmount, installmentPlanAdjustment=$installmentPlanAdjustment, installmentPlanToken=$installmentPlanToken, installmentPlanTotal=$installmentPlanTotal, installments=$installments, installmentsOutstanding=$installmentsOutstanding, installmentsPaid=$installmentsPaid, numInstallments=$numInstallments, principalAmount=$principalAmount, sourceAmounts=$sourceAmounts, sourceId=$sourceId, sourceType=$sourceType, startDate=$startDate, state=$state, totalPaid=$totalPaid, updated=$updated, additionalProperties=$additionalProperties}"
+        "InstallmentPlanStatement{token=$token, closedAt=$closedAt, created=$created, currency=$currency, feeAmount=$feeAmount, installmentPlanAdjustment=$installmentPlanAdjustment, installmentPlanToken=$installmentPlanToken, installmentPlanTotal=$installmentPlanTotal, installments=$installments, installmentsOutstanding=$installmentsOutstanding, installmentsPaid=$installmentsPaid, numInstallments=$numInstallments, principalAmount=$principalAmount, sourceAmounts=$sourceAmounts, sourceId=$sourceId, sourceType=$sourceType, startDate=$startDate, state=$state, totalPaid=$totalPaid, updated=$updated, additionalProperties=$additionalProperties}"
 }
