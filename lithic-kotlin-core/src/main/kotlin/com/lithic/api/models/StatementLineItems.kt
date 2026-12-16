@@ -1234,6 +1234,8 @@ private constructor(
 
                 val ACH_ORIGINATION_SETTLED = of("ACH_ORIGINATION_SETTLED")
 
+                val ACH_ORIGINATION_SUBMITTED = of("ACH_ORIGINATION_SUBMITTED")
+
                 val ACH_RECEIPT_PROCESSED = of("ACH_RECEIPT_PROCESSED")
 
                 val ACH_RECEIPT_RELEASED = of("ACH_RECEIPT_RELEASED")
@@ -1454,6 +1456,7 @@ private constructor(
                 ACH_ORIGINATION_REJECTED,
                 ACH_ORIGINATION_REVIEWED,
                 ACH_ORIGINATION_SETTLED,
+                ACH_ORIGINATION_SUBMITTED,
                 ACH_RECEIPT_PROCESSED,
                 ACH_RECEIPT_RELEASED,
                 ACH_RECEIPT_SETTLED,
@@ -1579,6 +1582,7 @@ private constructor(
                 ACH_ORIGINATION_REJECTED,
                 ACH_ORIGINATION_REVIEWED,
                 ACH_ORIGINATION_SETTLED,
+                ACH_ORIGINATION_SUBMITTED,
                 ACH_RECEIPT_PROCESSED,
                 ACH_RECEIPT_RELEASED,
                 ACH_RECEIPT_SETTLED,
@@ -1706,6 +1710,7 @@ private constructor(
                     ACH_ORIGINATION_REJECTED -> Value.ACH_ORIGINATION_REJECTED
                     ACH_ORIGINATION_REVIEWED -> Value.ACH_ORIGINATION_REVIEWED
                     ACH_ORIGINATION_SETTLED -> Value.ACH_ORIGINATION_SETTLED
+                    ACH_ORIGINATION_SUBMITTED -> Value.ACH_ORIGINATION_SUBMITTED
                     ACH_RECEIPT_PROCESSED -> Value.ACH_RECEIPT_PROCESSED
                     ACH_RECEIPT_RELEASED -> Value.ACH_RECEIPT_RELEASED
                     ACH_RECEIPT_SETTLED -> Value.ACH_RECEIPT_SETTLED
@@ -1831,6 +1836,7 @@ private constructor(
                     ACH_ORIGINATION_REJECTED -> Known.ACH_ORIGINATION_REJECTED
                     ACH_ORIGINATION_REVIEWED -> Known.ACH_ORIGINATION_REVIEWED
                     ACH_ORIGINATION_SETTLED -> Known.ACH_ORIGINATION_SETTLED
+                    ACH_ORIGINATION_SUBMITTED -> Known.ACH_ORIGINATION_SUBMITTED
                     ACH_RECEIPT_PROCESSED -> Known.ACH_RECEIPT_PROCESSED
                     ACH_RECEIPT_RELEASED -> Known.ACH_RECEIPT_RELEASED
                     ACH_RECEIPT_SETTLED -> Known.ACH_RECEIPT_SETTLED

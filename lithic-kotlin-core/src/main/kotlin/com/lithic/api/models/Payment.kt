@@ -1639,14 +1639,15 @@ private constructor(
          * * `ACH_ORIGINATION_INITIATED` - ACH origination received and pending approval/release
          *   from an ACH hold.
          * * `ACH_ORIGINATION_REVIEWED` - ACH origination has completed the review process.
+         * * `ACH_ORIGINATION_SUBMITTED` - ACH origination file has been submitted and is awaiting
+         *   acknowledgement from the Federal Reserve.
          * * `ACH_ORIGINATION_CANCELLED` - ACH origination has been cancelled.
          * * `ACH_ORIGINATION_PROCESSED` - ACH origination has been processed and sent to the
          *   Federal Reserve.
          * * `ACH_ORIGINATION_SETTLED` - ACH origination has settled.
          * * `ACH_ORIGINATION_RELEASED` - ACH origination released from pending to available
          *   balance.
-         * * `ACH_ORIGINATION_REJECTED` - ACH origination was rejected and not sent to the Federal
-         *   Reserve.
+         * * `ACH_ORIGINATION_REJECTED` - ACH origination was rejected and will not settle.
          * * `ACH_RECEIPT_PROCESSED` - ACH receipt pending release from an ACH holder.
          * * `ACH_RECEIPT_SETTLED` - ACH receipt funds have settled.
          * * `ACH_RECEIPT_RELEASED` - ACH receipt released from pending to available balance.
@@ -1887,14 +1888,15 @@ private constructor(
              * * `ACH_ORIGINATION_INITIATED` - ACH origination received and pending approval/release
              *   from an ACH hold.
              * * `ACH_ORIGINATION_REVIEWED` - ACH origination has completed the review process.
+             * * `ACH_ORIGINATION_SUBMITTED` - ACH origination file has been submitted and is
+             *   awaiting acknowledgement from the Federal Reserve.
              * * `ACH_ORIGINATION_CANCELLED` - ACH origination has been cancelled.
              * * `ACH_ORIGINATION_PROCESSED` - ACH origination has been processed and sent to the
              *   Federal Reserve.
              * * `ACH_ORIGINATION_SETTLED` - ACH origination has settled.
              * * `ACH_ORIGINATION_RELEASED` - ACH origination released from pending to available
              *   balance.
-             * * `ACH_ORIGINATION_REJECTED` - ACH origination was rejected and not sent to the
-             *   Federal Reserve.
+             * * `ACH_ORIGINATION_REJECTED` - ACH origination was rejected and will not settle.
              * * `ACH_RECEIPT_PROCESSED` - ACH receipt pending release from an ACH holder.
              * * `ACH_RECEIPT_SETTLED` - ACH receipt funds have settled.
              * * `ACH_RECEIPT_RELEASED` - ACH receipt released from pending to available balance.
@@ -2245,14 +2247,15 @@ private constructor(
          * * `ACH_ORIGINATION_INITIATED` - ACH origination received and pending approval/release
          *   from an ACH hold.
          * * `ACH_ORIGINATION_REVIEWED` - ACH origination has completed the review process.
+         * * `ACH_ORIGINATION_SUBMITTED` - ACH origination file has been submitted and is awaiting
+         *   acknowledgement from the Federal Reserve.
          * * `ACH_ORIGINATION_CANCELLED` - ACH origination has been cancelled.
          * * `ACH_ORIGINATION_PROCESSED` - ACH origination has been processed and sent to the
          *   Federal Reserve.
          * * `ACH_ORIGINATION_SETTLED` - ACH origination has settled.
          * * `ACH_ORIGINATION_RELEASED` - ACH origination released from pending to available
          *   balance.
-         * * `ACH_ORIGINATION_REJECTED` - ACH origination was rejected and not sent to the Federal
-         *   Reserve.
+         * * `ACH_ORIGINATION_REJECTED` - ACH origination was rejected and will not settle.
          * * `ACH_RECEIPT_PROCESSED` - ACH receipt pending release from an ACH holder.
          * * `ACH_RECEIPT_SETTLED` - ACH receipt funds have settled.
          * * `ACH_RECEIPT_RELEASED` - ACH receipt released from pending to available balance.
@@ -2327,6 +2330,8 @@ private constructor(
 
                 val ACH_ORIGINATION_SETTLED = of("ACH_ORIGINATION_SETTLED")
 
+                val ACH_ORIGINATION_SUBMITTED = of("ACH_ORIGINATION_SUBMITTED")
+
                 val ACH_RECEIPT_PROCESSED = of("ACH_RECEIPT_PROCESSED")
 
                 val ACH_RECEIPT_RELEASED = of("ACH_RECEIPT_RELEASED")
@@ -2381,6 +2386,7 @@ private constructor(
                 ACH_ORIGINATION_RELEASED,
                 ACH_ORIGINATION_REVIEWED,
                 ACH_ORIGINATION_SETTLED,
+                ACH_ORIGINATION_SUBMITTED,
                 ACH_RECEIPT_PROCESSED,
                 ACH_RECEIPT_RELEASED,
                 ACH_RECEIPT_RELEASED_EARLY,
@@ -2422,6 +2428,7 @@ private constructor(
                 ACH_ORIGINATION_RELEASED,
                 ACH_ORIGINATION_REVIEWED,
                 ACH_ORIGINATION_SETTLED,
+                ACH_ORIGINATION_SUBMITTED,
                 ACH_RECEIPT_PROCESSED,
                 ACH_RECEIPT_RELEASED,
                 ACH_RECEIPT_RELEASED_EARLY,
@@ -2466,6 +2473,7 @@ private constructor(
                     ACH_ORIGINATION_RELEASED -> Value.ACH_ORIGINATION_RELEASED
                     ACH_ORIGINATION_REVIEWED -> Value.ACH_ORIGINATION_REVIEWED
                     ACH_ORIGINATION_SETTLED -> Value.ACH_ORIGINATION_SETTLED
+                    ACH_ORIGINATION_SUBMITTED -> Value.ACH_ORIGINATION_SUBMITTED
                     ACH_RECEIPT_PROCESSED -> Value.ACH_RECEIPT_PROCESSED
                     ACH_RECEIPT_RELEASED -> Value.ACH_RECEIPT_RELEASED
                     ACH_RECEIPT_RELEASED_EARLY -> Value.ACH_RECEIPT_RELEASED_EARLY
@@ -2508,6 +2516,7 @@ private constructor(
                     ACH_ORIGINATION_RELEASED -> Known.ACH_ORIGINATION_RELEASED
                     ACH_ORIGINATION_REVIEWED -> Known.ACH_ORIGINATION_REVIEWED
                     ACH_ORIGINATION_SETTLED -> Known.ACH_ORIGINATION_SETTLED
+                    ACH_ORIGINATION_SUBMITTED -> Known.ACH_ORIGINATION_SUBMITTED
                     ACH_RECEIPT_PROCESSED -> Known.ACH_RECEIPT_PROCESSED
                     ACH_RECEIPT_RELEASED -> Known.ACH_RECEIPT_RELEASED
                     ACH_RECEIPT_RELEASED_EARLY -> Known.ACH_RECEIPT_RELEASED_EARLY
