@@ -14,7 +14,7 @@ import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Objects
 
-/** List all events. */
+/** List all events. Events older than 90 days are not returned. */
 class EventListParams
 private constructor(
     private val begin: OffsetDateTime?,

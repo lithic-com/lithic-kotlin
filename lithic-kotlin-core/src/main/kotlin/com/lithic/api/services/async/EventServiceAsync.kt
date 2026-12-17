@@ -51,7 +51,7 @@ interface EventServiceAsync {
     suspend fun retrieve(eventToken: String, requestOptions: RequestOptions): Event =
         retrieve(eventToken, EventRetrieveParams.none(), requestOptions)
 
-    /** List all events. */
+    /** List all events. Events older than 90 days are not returned. */
     suspend fun list(
         params: EventListParams = EventListParams.none(),
         requestOptions: RequestOptions = RequestOptions.none(),
