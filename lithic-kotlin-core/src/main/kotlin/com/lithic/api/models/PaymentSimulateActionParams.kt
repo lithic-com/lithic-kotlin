@@ -763,6 +763,8 @@ private constructor(
 
             val ACH_ORIGINATION_REVIEWED = of("ACH_ORIGINATION_REVIEWED")
 
+            val ACH_ORIGINATION_SUBMITTED = of("ACH_ORIGINATION_SUBMITTED")
+
             val ACH_ORIGINATION_RELEASED = of("ACH_ORIGINATION_RELEASED")
 
             val ACH_ORIGINATION_PROCESSED = of("ACH_ORIGINATION_PROCESSED")
@@ -789,6 +791,7 @@ private constructor(
         /** An enum containing [SupportedSimulationTypes]'s known values. */
         enum class Known {
             ACH_ORIGINATION_REVIEWED,
+            ACH_ORIGINATION_SUBMITTED,
             ACH_ORIGINATION_RELEASED,
             ACH_ORIGINATION_PROCESSED,
             ACH_ORIGINATION_SETTLED,
@@ -814,6 +817,7 @@ private constructor(
          */
         enum class Value {
             ACH_ORIGINATION_REVIEWED,
+            ACH_ORIGINATION_SUBMITTED,
             ACH_ORIGINATION_RELEASED,
             ACH_ORIGINATION_PROCESSED,
             ACH_ORIGINATION_SETTLED,
@@ -841,6 +845,7 @@ private constructor(
         fun value(): Value =
             when (this) {
                 ACH_ORIGINATION_REVIEWED -> Value.ACH_ORIGINATION_REVIEWED
+                ACH_ORIGINATION_SUBMITTED -> Value.ACH_ORIGINATION_SUBMITTED
                 ACH_ORIGINATION_RELEASED -> Value.ACH_ORIGINATION_RELEASED
                 ACH_ORIGINATION_PROCESSED -> Value.ACH_ORIGINATION_PROCESSED
                 ACH_ORIGINATION_SETTLED -> Value.ACH_ORIGINATION_SETTLED
@@ -866,6 +871,7 @@ private constructor(
         fun known(): Known =
             when (this) {
                 ACH_ORIGINATION_REVIEWED -> Known.ACH_ORIGINATION_REVIEWED
+                ACH_ORIGINATION_SUBMITTED -> Known.ACH_ORIGINATION_SUBMITTED
                 ACH_ORIGINATION_RELEASED -> Known.ACH_ORIGINATION_RELEASED
                 ACH_ORIGINATION_PROCESSED -> Known.ACH_ORIGINATION_PROCESSED
                 ACH_ORIGINATION_SETTLED -> Known.ACH_ORIGINATION_SETTLED
