@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.139.0](https://github.com/lithic-com/lithic-kotlin/compare/v0.138.0...v0.139.0) (2026-12-18)
+
+
+### Features
+
+* **api:** add ACH_ORIGINATION_SUBMITTED event type to payment simulate action ([811ef2a](https://github.com/lithic-com/lithic-kotlin/commit/811ef2a21874e2b2931685597baebf518e40109f))
+* **api:** increase maximum page_size to 250 for event and event subscription list endpoints ([38844de](https://github.com/lithic-com/lithic-kotlin/commit/38844de7adee5bc07af0df374885b2d18f0f81cb))
+
+
+### Documentation
+
+* **api:** document 409 conflict responses for external payment create, release, and cancel ([a6beaf8](https://github.com/lithic-com/lithic-kotlin/commit/a6beaf8301f1f389ea68c4e4eac0a88afa713bda))
+
 ## [0.138.0](https://github.com/lithic-com/lithic-kotlin/compare/v0.137.0...v0.138.0) (2026-12-17)
 
 
