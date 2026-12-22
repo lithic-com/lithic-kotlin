@@ -53,14 +53,18 @@ interface CardService {
 
     /**
      * Create a new virtual or physical card. Parameters `shipping_address` and `product_id` only
-     * apply to physical cards.
+     * apply to physical cards. Scoped API keys do not receive `pan` or `cvv` from this endpoint.
+     * Use `POST /v1/cards/with_pan` to create a card and retrieve them.
      */
     fun create(
         params: CardCreateParams,
         requestOptions: RequestOptions = RequestOptions.none(),
     ): Card
 
-    /** Get card configuration such as spend limit and state. */
+    /**
+     * Get card configuration such as spend limit and state. Scoped API keys do not receive `pan` or
+     * `cvv` from this endpoint. Use `GET /v1/cards/{card_token}/with_pan` to retrieve them.
+     */
     fun retrieve(
         cardToken: String,
         params: CardRetrieveParams = CardRetrieveParams.none(),
@@ -80,7 +84,9 @@ interface CardService {
     /**
      * Update the specified properties of the card. Unsupplied properties will remain unchanged.
      *
-     * *Note: setting a card to a `CLOSED` state is a final action that cannot be undone.*
+     * *Note: setting a card to a `CLOSED` state is a final action that cannot be undone.* Scoped
+     * API keys do not receive `pan` or `cvv` from this endpoint. Use `GET
+     * /v1/cards/{card_token}/with_pan` to retrieve them.
      */
     fun update(
         cardToken: String,
@@ -98,7 +104,10 @@ interface CardService {
     fun update(cardToken: String, requestOptions: RequestOptions): Card =
         update(cardToken, CardUpdateParams.none(), requestOptions)
 
-    /** List cards. */
+    /**
+     * List cards. Scoped API keys do not receive `pan` or `cvv` from this endpoint. Use `GET
+     * /v1/cards/{card_token}/with_pan` to retrieve them.
+     */
     fun list(
         params: CardListParams = CardListParams.none(),
         requestOptions: RequestOptions = RequestOptions.none(),
@@ -116,7 +125,9 @@ interface CardService {
      * fulfillment cycle. Virtual cards created on card programs which do not support physical cards
      * cannot be converted. The card program cannot be changed as part of the conversion. Cards must
      * be in an `OPEN` state to be converted. Only applies to cards of type `VIRTUAL` (or existing
-     * cards with deprecated types of `DIGITAL_WALLET` and `UNLOCKED`).
+     * cards with deprecated types of `DIGITAL_WALLET` and `UNLOCKED`). Scoped API keys do not
+     * receive `pan` or `cvv` from this endpoint. Use `GET /v1/cards/{card_token}/with_pan` to
+     * retrieve them.
      */
     fun convertPhysical(
         cardToken: String,
@@ -202,6 +213,9 @@ interface CardService {
      * destination account must be in an `ACTIVE` state.
      *
      * Clients must contact their Lithic account manager for access to this endpoint.
+     *
+     * Scoped API keys do not receive `pan` or `cvv` from this endpoint. Use `GET
+     * /v1/cards/{card_token}/with_pan` to retrieve them.
      */
     fun reassignAccount(
         cardToken: String,
@@ -220,7 +234,8 @@ interface CardService {
      * The PAN, expiry, and CVC2 will remain the same and the original card can continue to be used
      * until the new card is activated. Only applies to cards of type `PHYSICAL`. A card can be
      * reissued or renewed a total of 8 times. Returns `409` if the card is still ongoing
-     * manufacturing when using Thales as a manufacturer.
+     * manufacturing when using Thales as a manufacturer. Scoped API keys do not receive `pan` or
+     * `cvv` from this endpoint. Use `GET /v1/cards/{card_token}/with_pan` to retrieve them.
      */
     fun reissue(
         cardToken: String,
@@ -247,7 +262,8 @@ interface CardService {
      * `VIRTUAL`, the card will retain the same card token and PAN and receive an updated expiry and
      * CVC2 code. `product_id`, `shipping_method`, `shipping_address`, `carrier` are only relevant
      * for renewing `PHYSICAL` cards. Returns `409` if the card is still ongoing manufacturing when
-     * using Thales as a manufacturer.
+     * using Thales as a manufacturer. Scoped API keys do not receive `pan` or `cvv` from this
+     * endpoint. Use `GET /v1/cards/{card_token}/with_pan` to retrieve them.
      */
     fun renew(
         cardToken: String,

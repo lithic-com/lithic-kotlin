@@ -7,7 +7,10 @@ import com.lithic.api.core.http.Headers
 import com.lithic.api.core.http.QueryParams
 import java.util.Objects
 
-/** Get card configuration such as spend limit and state. */
+/**
+ * Get card configuration such as spend limit and state. Scoped API keys do not receive `pan` or
+ * `cvv` from this endpoint. Use `GET /v1/cards/{card_token}/with_pan` to retrieve them.
+ */
 class CardRetrieveParams
 private constructor(
     private val cardToken: String?,

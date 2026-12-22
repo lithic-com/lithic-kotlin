@@ -13,7 +13,10 @@ import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Objects
 
-/** List cards. */
+/**
+ * List cards. Scoped API keys do not receive `pan` or `cvv` from this endpoint. Use `GET
+ * /v1/cards/{card_token}/with_pan` to retrieve them.
+ */
 class CardListParams
 private constructor(
     private val accountToken: String?,
