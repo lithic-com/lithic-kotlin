@@ -25,9 +25,12 @@ private constructor(
     private val amounts: JsonField<Amounts>,
     private val created: JsonField<OffsetDateTime>,
     private val currency: JsonField<String>,
+    private val expectedValueDate: JsonField<LocalDate>,
     private val institutionId: JsonField<String>,
     private val isComplete: JsonField<Boolean>,
+    private val lithicReportDate: JsonField<LocalDate>,
     private val network: JsonField<Network>,
+    private val networkReportDate: JsonField<LocalDate>,
     private val reportDate: JsonField<LocalDate>,
     private val settlementInstitutionId: JsonField<String>,
     private val settlementService: JsonField<String>,
@@ -44,13 +47,22 @@ private constructor(
         @ExcludeMissing
         created: JsonField<OffsetDateTime> = JsonMissing.of(),
         @JsonProperty("currency") @ExcludeMissing currency: JsonField<String> = JsonMissing.of(),
+        @JsonProperty("expected_value_date")
+        @ExcludeMissing
+        expectedValueDate: JsonField<LocalDate> = JsonMissing.of(),
         @JsonProperty("institution_id")
         @ExcludeMissing
         institutionId: JsonField<String> = JsonMissing.of(),
         @JsonProperty("is_complete")
         @ExcludeMissing
         isComplete: JsonField<Boolean> = JsonMissing.of(),
+        @JsonProperty("lithic_report_date")
+        @ExcludeMissing
+        lithicReportDate: JsonField<LocalDate> = JsonMissing.of(),
         @JsonProperty("network") @ExcludeMissing network: JsonField<Network> = JsonMissing.of(),
+        @JsonProperty("network_report_date")
+        @ExcludeMissing
+        networkReportDate: JsonField<LocalDate> = JsonMissing.of(),
         @JsonProperty("report_date")
         @ExcludeMissing
         reportDate: JsonField<LocalDate> = JsonMissing.of(),
@@ -69,9 +81,12 @@ private constructor(
         amounts,
         created,
         currency,
+        expectedValueDate,
         institutionId,
         isComplete,
+        lithicReportDate,
         network,
+        networkReportDate,
         reportDate,
         settlementInstitutionId,
         settlementService,
@@ -111,6 +126,14 @@ private constructor(
     fun currency(): String = currency.getRequired("currency")
 
     /**
+     * Date the funds are expected to be transferred. YYYY-MM-DD format.
+     *
+     * @throws LithicInvalidDataException if the JSON field has an unexpected type or is
+     *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
+     */
+    fun expectedValueDate(): LocalDate = expectedValueDate.getRequired("expected_value_date")
+
+    /**
      * The institution that activity occurred on. For Mastercard: ICA (Interbank Card Association).
      * For Maestro: institution ID. For Visa: lowest level SRE (Settlement Reporting Entity).
      *
@@ -129,8 +152,16 @@ private constructor(
     fun isComplete(): Boolean = isComplete.getRequired("is_complete")
 
     /**
-     * Card network where the transaction took place. ALLPOINT, AMEX, VISA, MASTERCARD, MAESTRO, or
-     * INTERLINK.
+     * Date the network total is reported on in the Settlement Summary and Details. YYYY-MM-DD
+     * format.
+     *
+     * @throws LithicInvalidDataException if the JSON field has an unexpected type or is
+     *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
+     */
+    fun lithicReportDate(): LocalDate = lithicReportDate.getRequired("lithic_report_date")
+
+    /**
+     * Card network where the transaction took place.
      *
      * @throws LithicInvalidDataException if the JSON field has an unexpected type or is
      *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
@@ -138,12 +169,21 @@ private constructor(
     fun network(): Network = network.getRequired("network")
 
     /**
-     * Date that the network total record applies to. YYYY-MM-DD format.
+     * Date the network uses for activity during authorization and in reporting. YYYY-MM-DD format.
      *
      * @throws LithicInvalidDataException if the JSON field has an unexpected type or is
      *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
      */
-    fun reportDate(): LocalDate = reportDate.getRequired("report_date")
+    fun networkReportDate(): LocalDate = networkReportDate.getRequired("network_report_date")
+
+    /**
+     * Deprecated: Use `network_report_date`. Date that the network total record applies to.
+     * YYYY-MM-DD format.
+     *
+     * @throws LithicInvalidDataException if the JSON field has an unexpected type or is
+     *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
+     */
+    @Deprecated("deprecated") fun reportDate(): LocalDate = reportDate.getRequired("report_date")
 
     /**
      * The institution responsible for settlement. For Mastercard: same as `institution_id`. For
@@ -208,6 +248,16 @@ private constructor(
     @JsonProperty("currency") @ExcludeMissing fun _currency(): JsonField<String> = currency
 
     /**
+     * Returns the raw JSON value of [expectedValueDate].
+     *
+     * Unlike [expectedValueDate], this method doesn't throw if the JSON field has an unexpected
+     * type.
+     */
+    @JsonProperty("expected_value_date")
+    @ExcludeMissing
+    fun _expectedValueDate(): JsonField<LocalDate> = expectedValueDate
+
+    /**
      * Returns the raw JSON value of [institutionId].
      *
      * Unlike [institutionId], this method doesn't throw if the JSON field has an unexpected type.
@@ -224,6 +274,16 @@ private constructor(
     @JsonProperty("is_complete") @ExcludeMissing fun _isComplete(): JsonField<Boolean> = isComplete
 
     /**
+     * Returns the raw JSON value of [lithicReportDate].
+     *
+     * Unlike [lithicReportDate], this method doesn't throw if the JSON field has an unexpected
+     * type.
+     */
+    @JsonProperty("lithic_report_date")
+    @ExcludeMissing
+    fun _lithicReportDate(): JsonField<LocalDate> = lithicReportDate
+
+    /**
      * Returns the raw JSON value of [network].
      *
      * Unlike [network], this method doesn't throw if the JSON field has an unexpected type.
@@ -231,10 +291,21 @@ private constructor(
     @JsonProperty("network") @ExcludeMissing fun _network(): JsonField<Network> = network
 
     /**
+     * Returns the raw JSON value of [networkReportDate].
+     *
+     * Unlike [networkReportDate], this method doesn't throw if the JSON field has an unexpected
+     * type.
+     */
+    @JsonProperty("network_report_date")
+    @ExcludeMissing
+    fun _networkReportDate(): JsonField<LocalDate> = networkReportDate
+
+    /**
      * Returns the raw JSON value of [reportDate].
      *
      * Unlike [reportDate], this method doesn't throw if the JSON field has an unexpected type.
      */
+    @Deprecated("deprecated")
     @JsonProperty("report_date")
     @ExcludeMissing
     fun _reportDate(): JsonField<LocalDate> = reportDate
@@ -296,9 +367,12 @@ private constructor(
          * .amounts()
          * .created()
          * .currency()
+         * .expectedValueDate()
          * .institutionId()
          * .isComplete()
+         * .lithicReportDate()
          * .network()
+         * .networkReportDate()
          * .reportDate()
          * .settlementInstitutionId()
          * .settlementService()
@@ -315,9 +389,12 @@ private constructor(
         private var amounts: JsonField<Amounts>? = null
         private var created: JsonField<OffsetDateTime>? = null
         private var currency: JsonField<String>? = null
+        private var expectedValueDate: JsonField<LocalDate>? = null
         private var institutionId: JsonField<String>? = null
         private var isComplete: JsonField<Boolean>? = null
+        private var lithicReportDate: JsonField<LocalDate>? = null
         private var network: JsonField<Network>? = null
+        private var networkReportDate: JsonField<LocalDate>? = null
         private var reportDate: JsonField<LocalDate>? = null
         private var settlementInstitutionId: JsonField<String>? = null
         private var settlementService: JsonField<String>? = null
@@ -330,9 +407,12 @@ private constructor(
             amounts = networkTotal.amounts
             created = networkTotal.created
             currency = networkTotal.currency
+            expectedValueDate = networkTotal.expectedValueDate
             institutionId = networkTotal.institutionId
             isComplete = networkTotal.isComplete
+            lithicReportDate = networkTotal.lithicReportDate
             network = networkTotal.network
+            networkReportDate = networkTotal.networkReportDate
             reportDate = networkTotal.reportDate
             settlementInstitutionId = networkTotal.settlementInstitutionId
             settlementService = networkTotal.settlementService
@@ -385,6 +465,21 @@ private constructor(
          */
         fun currency(currency: JsonField<String>) = apply { this.currency = currency }
 
+        /** Date the funds are expected to be transferred. YYYY-MM-DD format. */
+        fun expectedValueDate(expectedValueDate: LocalDate) =
+            expectedValueDate(JsonField.of(expectedValueDate))
+
+        /**
+         * Sets [Builder.expectedValueDate] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.expectedValueDate] with a well-typed [LocalDate] value
+         * instead. This method is primarily for setting the field to an undocumented or not yet
+         * supported value.
+         */
+        fun expectedValueDate(expectedValueDate: JsonField<LocalDate>) = apply {
+            this.expectedValueDate = expectedValueDate
+        }
+
         /**
          * The institution that activity occurred on. For Mastercard: ICA (Interbank Card
          * Association). For Maestro: institution ID. For Visa: lowest level SRE (Settlement
@@ -419,9 +514,24 @@ private constructor(
         fun isComplete(isComplete: JsonField<Boolean>) = apply { this.isComplete = isComplete }
 
         /**
-         * Card network where the transaction took place. ALLPOINT, AMEX, VISA, MASTERCARD, MAESTRO,
-         * or INTERLINK.
+         * Date the network total is reported on in the Settlement Summary and Details. YYYY-MM-DD
+         * format.
          */
+        fun lithicReportDate(lithicReportDate: LocalDate) =
+            lithicReportDate(JsonField.of(lithicReportDate))
+
+        /**
+         * Sets [Builder.lithicReportDate] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.lithicReportDate] with a well-typed [LocalDate] value
+         * instead. This method is primarily for setting the field to an undocumented or not yet
+         * supported value.
+         */
+        fun lithicReportDate(lithicReportDate: JsonField<LocalDate>) = apply {
+            this.lithicReportDate = lithicReportDate
+        }
+
+        /** Card network where the transaction took place. */
         fun network(network: Network) = network(JsonField.of(network))
 
         /**
@@ -432,7 +542,29 @@ private constructor(
          */
         fun network(network: JsonField<Network>) = apply { this.network = network }
 
-        /** Date that the network total record applies to. YYYY-MM-DD format. */
+        /**
+         * Date the network uses for activity during authorization and in reporting. YYYY-MM-DD
+         * format.
+         */
+        fun networkReportDate(networkReportDate: LocalDate) =
+            networkReportDate(JsonField.of(networkReportDate))
+
+        /**
+         * Sets [Builder.networkReportDate] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.networkReportDate] with a well-typed [LocalDate] value
+         * instead. This method is primarily for setting the field to an undocumented or not yet
+         * supported value.
+         */
+        fun networkReportDate(networkReportDate: JsonField<LocalDate>) = apply {
+            this.networkReportDate = networkReportDate
+        }
+
+        /**
+         * Deprecated: Use `network_report_date`. Date that the network total record applies to.
+         * YYYY-MM-DD format.
+         */
+        @Deprecated("deprecated")
         fun reportDate(reportDate: LocalDate) = reportDate(JsonField.of(reportDate))
 
         /**
@@ -442,6 +574,7 @@ private constructor(
          * This method is primarily for setting the field to an undocumented or not yet supported
          * value.
          */
+        @Deprecated("deprecated")
         fun reportDate(reportDate: JsonField<LocalDate>) = apply { this.reportDate = reportDate }
 
         /**
@@ -530,9 +663,12 @@ private constructor(
          * .amounts()
          * .created()
          * .currency()
+         * .expectedValueDate()
          * .institutionId()
          * .isComplete()
+         * .lithicReportDate()
          * .network()
+         * .networkReportDate()
          * .reportDate()
          * .settlementInstitutionId()
          * .settlementService()
@@ -547,9 +683,12 @@ private constructor(
                 checkRequired("amounts", amounts),
                 checkRequired("created", created),
                 checkRequired("currency", currency),
+                checkRequired("expectedValueDate", expectedValueDate),
                 checkRequired("institutionId", institutionId),
                 checkRequired("isComplete", isComplete),
+                checkRequired("lithicReportDate", lithicReportDate),
                 checkRequired("network", network),
+                checkRequired("networkReportDate", networkReportDate),
                 checkRequired("reportDate", reportDate),
                 checkRequired("settlementInstitutionId", settlementInstitutionId),
                 checkRequired("settlementService", settlementService),
@@ -578,9 +717,12 @@ private constructor(
         amounts().validate()
         created()
         currency()
+        expectedValueDate()
         institutionId()
         isComplete()
+        lithicReportDate()
         network().validate()
+        networkReportDate()
         reportDate()
         settlementInstitutionId()
         settlementService()
@@ -607,9 +749,12 @@ private constructor(
             (amounts.asKnown()?.validity() ?: 0) +
             (if (created.asKnown() == null) 0 else 1) +
             (if (currency.asKnown() == null) 0 else 1) +
+            (if (expectedValueDate.asKnown() == null) 0 else 1) +
             (if (institutionId.asKnown() == null) 0 else 1) +
             (if (isComplete.asKnown() == null) 0 else 1) +
+            (if (lithicReportDate.asKnown() == null) 0 else 1) +
             (network.asKnown()?.validity() ?: 0) +
+            (if (networkReportDate.asKnown() == null) 0 else 1) +
             (if (reportDate.asKnown() == null) 0 else 1) +
             (if (settlementInstitutionId.asKnown() == null) 0 else 1) +
             (if (settlementService.asKnown() == null) 0 else 1) +
@@ -932,10 +1077,7 @@ private constructor(
             "Amounts{grossSettlement=$grossSettlement, interchangeFees=$interchangeFees, netSettlement=$netSettlement, visaCharges=$visaCharges, additionalProperties=$additionalProperties}"
     }
 
-    /**
-     * Card network where the transaction took place. ALLPOINT, AMEX, VISA, MASTERCARD, MAESTRO, or
-     * INTERLINK.
-     */
+    /** Card network where the transaction took place. */
     class Network @JsonCreator private constructor(private val value: JsonField<String>) : Enum {
 
         /**
@@ -962,6 +1104,10 @@ private constructor(
 
             val INTERLINK = of("INTERLINK")
 
+            val MONEYPASS = of("MONEYPASS")
+
+            val NYCE = of("NYCE")
+
             fun of(value: String) = Network(JsonField.of(value))
         }
 
@@ -973,6 +1119,8 @@ private constructor(
             MASTERCARD,
             MAESTRO,
             INTERLINK,
+            MONEYPASS,
+            NYCE,
         }
 
         /**
@@ -991,6 +1139,8 @@ private constructor(
             MASTERCARD,
             MAESTRO,
             INTERLINK,
+            MONEYPASS,
+            NYCE,
             /** An enum member indicating that [Network] was instantiated with an unknown value. */
             _UNKNOWN,
         }
@@ -1010,6 +1160,8 @@ private constructor(
                 MASTERCARD -> Value.MASTERCARD
                 MAESTRO -> Value.MAESTRO
                 INTERLINK -> Value.INTERLINK
+                MONEYPASS -> Value.MONEYPASS
+                NYCE -> Value.NYCE
                 else -> Value._UNKNOWN
             }
 
@@ -1030,6 +1182,8 @@ private constructor(
                 MASTERCARD -> Known.MASTERCARD
                 MAESTRO -> Known.MAESTRO
                 INTERLINK -> Known.INTERLINK
+                MONEYPASS -> Known.MONEYPASS
+                NYCE -> Known.NYCE
                 else -> throw LithicInvalidDataException("Unknown Network: $value")
             }
 
@@ -1104,9 +1258,12 @@ private constructor(
             amounts == other.amounts &&
             created == other.created &&
             currency == other.currency &&
+            expectedValueDate == other.expectedValueDate &&
             institutionId == other.institutionId &&
             isComplete == other.isComplete &&
+            lithicReportDate == other.lithicReportDate &&
             network == other.network &&
+            networkReportDate == other.networkReportDate &&
             reportDate == other.reportDate &&
             settlementInstitutionId == other.settlementInstitutionId &&
             settlementService == other.settlementService &&
@@ -1121,9 +1278,12 @@ private constructor(
             amounts,
             created,
             currency,
+            expectedValueDate,
             institutionId,
             isComplete,
+            lithicReportDate,
             network,
+            networkReportDate,
             reportDate,
             settlementInstitutionId,
             settlementService,
@@ -1136,5 +1296,5 @@ private constructor(
     override fun hashCode(): Int = hashCode
 
     override fun toString() =
-        "NetworkTotal{token=$token, amounts=$amounts, created=$created, currency=$currency, institutionId=$institutionId, isComplete=$isComplete, network=$network, reportDate=$reportDate, settlementInstitutionId=$settlementInstitutionId, settlementService=$settlementService, updated=$updated, cycle=$cycle, additionalProperties=$additionalProperties}"
+        "NetworkTotal{token=$token, amounts=$amounts, created=$created, currency=$currency, expectedValueDate=$expectedValueDate, institutionId=$institutionId, isComplete=$isComplete, lithicReportDate=$lithicReportDate, network=$network, networkReportDate=$networkReportDate, reportDate=$reportDate, settlementInstitutionId=$settlementInstitutionId, settlementService=$settlementService, updated=$updated, cycle=$cycle, additionalProperties=$additionalProperties}"
 }
