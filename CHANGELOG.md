@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.139.0](https://github.com/lithic-com/lithic-kotlin/compare/v0.138.0...v0.139.0) (2026-12-23)
+
+
+### Features
+
+* **api:** add ACH_ORIGINATION_SUBMITTED event type to payment simulate action ([811ef2a](https://github.com/lithic-com/lithic-kotlin/commit/811ef2a21874e2b2931685597baebf518e40109f))
+* **api:** add create with PAN and retrieve with PAN endpoints to cards ([8bc9419](https://github.com/lithic-com/lithic-kotlin/commit/8bc941985bed308af55c4a0cb1a9ea26409c1f3d))
+* **api:** Fix race conditions in GitHub Actions workflows ([13550aa](https://github.com/lithic-com/lithic-kotlin/commit/13550aa9fa2dea070f56bcb62f95537f6f564557))
+* **api:** increase maximum page_size to 250 for event and event subscription list endpoints ([38844de](https://github.com/lithic-com/lithic-kotlin/commit/38844de7adee5bc07af0df374885b2d18f0f81cb))
+
+
+### Documentation
+
+* **api:** document 100-condition limit on conditional auth rule conditions ([310bbb6](https://github.com/lithic-com/lithic-kotlin/commit/310bbb6b7a5667e2d5fbfeadbe8e8c71245d2867))
+* **api:** document 409 conflict responses for external payment create, release, and cancel ([a6beaf8](https://github.com/lithic-com/lithic-kotlin/commit/a6beaf8301f1f389ea68c4e4eac0a88afa713bda))
+* **api:** note that scoped API keys do not receive pan or cvv from card endpoints ([af12673](https://github.com/lithic-com/lithic-kotlin/commit/af12673b57fadd712cacabd2d69494eccbd789be))
+
 ## [0.138.0](https://github.com/lithic-com/lithic-kotlin/compare/v0.137.0...v0.138.0) (2026-12-17)
 
 
